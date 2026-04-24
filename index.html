@@ -1,0 +1,95 @@
+<!DOCTYPE html><html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>For My Favorite Madridista 💙</title>
+<style>
+body {
+    margin: 0;
+    font-family: 'Arial', sans-serif;
+    background: linear-gradient(135deg, #ff9ecf, #ffd6ec);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    height: 100vh;
+}
+.container {
+    background: #fff0f6;
+    padding: 30px;
+    border-radius: 25px;
+    box-shadow: 0 10px 30px rgba(255,105,180,0.3);
+    width: 320px;
+    text-align: center;
+    animation: fadeIn 0.5s ease;
+}
+h2 {
+    color: #ff4da6;
+}
+p {
+    color: #cc0066;
+}
+button {
+    padding: 10px 20px;
+    margin: 10px;
+    border: none;
+    border-radius: 25px;
+    background: #ff66b2;
+    color: white;
+    cursor: pointer;
+    transition: 0.3s;
+}
+button:hover {
+    background: #ff3385;
+}
+.hidden {
+    display: none;
+}
+@keyframes fadeIn {
+    from {opacity: 0; transform: translateY(10px);} 
+    to {opacity: 1; transform: translateY(0);} 
+}
+</style>
+</head>
+<body><div class="container" id="screen1">
+    <h2>Hey you 👀</h2>
+    <p>Are you really a Real Madrid fan?</p>
+    <button onclick="nextScreen(2)">Yes 🤍</button>
+    <button onclick="nextScreen(3)">No 😒</button>
+</div><div class="container hidden" id="screen2">
+    <h2>I knew it 😌</h2>
+    <p>Who is the best club in the world?</p>
+    <button onclick="nextScreen(4)">Real Madrid 👑</button>
+    <button onclick="nextScreen(3)">Someone else ❌</button>
+</div><div class="container hidden" id="screen3">
+    <h2>Wrong answer 😭</h2>
+    <p>Try again... but correctly this time!</p>
+    <button onclick="restart()">Retry 🔄</button>
+</div><div class="container hidden" id="screen4">
+    <h2>Last question 😍</h2>
+    <p>Do you deserve something cute today?</p>
+    <button onclick="nextScreen(5)">Yes 🥺</button>
+    <button onclick="nextScreen(5)">Of course 😎</button>
+</div><div class="container hidden" id="screen5">
+    <h2>Final message 💌</h2>
+    <p>
+        Just like Real Madrid never gives up... 
+        I hope you never stop being amazing 🤍And for your baccalaureate...
+    I believe in you more than you think 💫
+    You’ve got the strength, the mind, and the heart to succeed.
+    So go shine, future winner ✨
+    
+    You deserve all the wins in life ⚽✨
+</p>
+<button onclick="restart()">Again 💖</button>
+
+</div><script>
+function nextScreen(number) {
+    document.querySelectorAll('.container').forEach(c => c.classList.add('hidden'));
+    document.getElementById('screen' + number).classList.remove('hidden');
+}
+
+function restart() {
+    nextScreen(1);
+}
+</script></body>
+</html>
